@@ -21,7 +21,7 @@ public class DatabaseCommands {
             dispatcher.register(
                     LiteralArgumentBuilder.<CommandSourceStack>literal("dif")
                             .then(LiteralArgumentBuilder.<CommandSourceStack>literal("search")
-                                    .then(RequiredArgumentBuilder.<CommandSourceStack, ItemInput>argument("item", ItemArgument.item(registryAccess))
+                                    .then(RequiredArgumentBuilder.<CommandSourceStack, ItemInput>argument("item", ItemArgument.item())
                                             .then(RequiredArgumentBuilder.<CommandSourceStack, Integer>argument("count", IntegerArgumentType.integer(1))
                                                     .then(RequiredArgumentBuilder.<CommandSourceStack, Integer>argument("range", IntegerArgumentType.integer(1))
                                                             .executes(CommandDiagnostics.logged(this::executeSearch)))
