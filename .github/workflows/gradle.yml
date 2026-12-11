@@ -109,8 +109,10 @@ jobs:
           [[ "$result" == $'1\n64\n0' ]]
 
   build:
-
-    runs-on: [ubuntu-latest, windows-latest]
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: $ matrix.os }}
     permissions:
       contents: read
 
