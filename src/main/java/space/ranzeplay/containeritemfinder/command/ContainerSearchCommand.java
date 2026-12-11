@@ -47,7 +47,7 @@ public class ContainerSearchCommand {
                     LiteralArgumentBuilder.<CommandSourceStack>literal("cif")
                     .then(LiteralArgumentBuilder.<CommandSourceStack>literal("search")
                         .then(RequiredArgumentBuilder.<CommandSourceStack, Integer>argument("range", IntegerArgumentType.integer(1))
-                            .then(RequiredArgumentBuilder.<CommandSourceStack, ItemInput>argument("item", ItemArgument.item(registryAccess))
+                            .then(RequiredArgumentBuilder.<CommandSourceStack, ItemInput>argument("item", ItemArgument.item())
                                 .executes(CommandDiagnostics.logged(context -> executeCommand(context, -1)))
                                 .then(RequiredArgumentBuilder.<CommandSourceStack, Integer>argument("count", IntegerArgumentType.integer(1))
                                     .executes(CommandDiagnostics.logged(context -> executeCommand(context, IntegerArgumentType.getInteger(context, "count"))))
